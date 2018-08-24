@@ -190,6 +190,9 @@ on fs
     chmod 0770 /persist/rfs/apq/gnss
     chmod 0770 /persist/hlos_rfs
 
+    # b/78019660 Remove unlabeled persist_rfs_file
+    rm /persist/rfs/msm/mpss/server_check.txt
+
     # for android.hardware.health@2.0-service.marlin cycle count backup
     mkdir /persist/battery 0700 system system
 
@@ -337,7 +340,7 @@ on zygote-start
     mkdir /data/misc/dash 0770 media audio
 
     # Create directory for radio
-    mkdir /data/vendor/radio 0771 system radio
+    mkdir /data/vendor/radio 0773 system radio
 
     # Create directory used by display clients
     mkdir /data/misc/display 0770 system graphics
@@ -498,6 +501,9 @@ on boot
 
     # ftm4 VR mode
     chown system system /sys/devices/virtual/input/ftm4_touch/vrmode
+
+    # WLAN debug access
+    chown system system /d/icnss/stats
 
 service vendor.init-elabel-sh /system/bin/init.elabel.sh
     class late_start
@@ -887,7 +893,3 @@ on property:sys.retaildemo.enabled=1
     setprop persist.vendor.charge.stop.level 35
     setprop persist.vendor.charge.start.level 30
 
-# system will not set the sys.retaildemo.enabled to 0 but this is used to set back to default charging
-on property:sys.retaildemo.enabled=0
-    setprop persist.vendor.charge.stop.level 100
-    setprop persist.vendor.charge.start.level 0
