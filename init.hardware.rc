@@ -331,10 +331,6 @@ on zygote-start
     # Create directory used by display clients
     mkdir /data/misc/display 0770 system graphics
 
-    # Create perfd related dirs
-    mkdir /data/system/perfd 0770 root system
-    chmod 2770 /data/system/perfd
-
     # Setup sensors-related directories and permissions
     mkdir /persist/sensors 0775
     chown root system /persist/sensors
@@ -757,12 +753,6 @@ on property:wc_transport.start_hci=true
 
 on property:wc_transport.start_hci=false
     stop vendor.hci_filter
-
-service vendor.hci_filter /vendor/bin/wcnss_filter
-    class late_start
-    user bluetooth
-    group bluetooth diag system wakelock
-    disabled
 
 service vendor.loc_launcher /vendor/bin/loc_launcher
     class late_start
